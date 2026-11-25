@@ -55,8 +55,13 @@ Member member = memberRepository.findById(id)
 member.setRole(role);
 memberRepository.save(member); // UPDATE (id 가 있으면 수정)
 }
+
 public void deleteMember(Long id) { // 회원 삭제
 Member member = memberRepository.findById(id)
 .orElseThrow(() -> new IllegalArgumentException("회원이 존재하지 않습니다."));
+checkNotMe(member); // [6주차 연습문제 1]
+if (postRepository.existsByAuthor(member) || commentRepository.existsByAuthor(member)) {
+throw new IllegalArgumentException("작성한 글이나 댓글이 있는 회원은 삭제할 수 없습니다.");
+}
 memberRepository.delete(member); // DELETE
 }

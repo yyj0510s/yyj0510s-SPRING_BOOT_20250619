@@ -56,3 +56,5 @@ request -> request.getRequestURI().startsWith("/api/")));
             return http.build();
     }
 }
+
+.requestMatchers("/board", "/board/{id:\\d+}").permitAll() // 게시판 목록·상세 : 누구나

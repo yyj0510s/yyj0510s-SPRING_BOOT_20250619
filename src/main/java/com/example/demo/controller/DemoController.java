@@ -27,3 +27,14 @@ Testservice testService; // DemoController 클래스 아래 객체 주입
         System.out.println("데이터 출력 디버그 : " + test);
         return "testdb";
 }
+
+public Post findById(Long id) { // 글 1개 (없으면 404 → templates/error/404.html)
+return postRepository.findById(id)
+.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "글이 존재하지 않습니다."));
+}
+@GetMapping("/{id}") // 상세 : GET /board/3 (누구나)
+public String detail(@PathVariable Long id, Model model) {
+Post post = postService.findById(id);
+model.addAttribute("post", post);
+return "board/detail";
+}
